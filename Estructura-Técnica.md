@@ -1,0 +1,118 @@
+Esta sección describe los aspectos técnicos fundamentales de la integración entre **Eleonor** y **MiDocOnline**. Incluye las especificaciones de comunicación REST, el formato de los datos JSON intercambiados, y el mapeo de identificadores clave entre ambas plataformas.  
+
+---
+
+## **Especificaciones de Comunicación REST**  
+
+La comunicación entre Eleonor y MiDocOnline se realiza mediante servicios REST, utilizando los siguientes endpoints:  
+
+### **Endpoints Principales**  
+
+| **Entidad**           | **Método** | **URL**                              | **Descripción**                                                                                  | **Autenticación**   |
+|------------------------|------------|--------------------------------------|--------------------------------------------------------------------------------------------------|---------------------|
+| Paciente - Registro    | `POST`     | `/api/patients/register`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Token JWT           |
+| Paciente - Diagnóstico | `GET`      | `/api/patients/{id}/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Token JWT           |
+| Médico - Retroalimentación | `POST`  | `/api/doctors/{id}/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Token JWT           |
+
+### **Cabeceras Comunes**  
+
+- `Content-Type: application/json`  
+- `Authorization: Bearer <token>`  
+
+### **Códigos de Respuesta**  
+
+| **Código** | **Descripción**                                   |
+|------------|---------------------------------------------------|
+| 200        | Operación exitosa.                                |
+| 400        | Error en los datos enviados por el cliente.       |
+| 401        | No autorizado, token inválido o expirado.         |
+| 500        | Error interno del servidor.                       |
+
+---
+
+## **Detalles de los JSON para el Intercambio de Datos**  
+
+A continuación se presentan los formatos de JSON utilizados en los endpoints principales:  
+
+### **1. Registro de Paciente**  
+
+**Solicitud (`POST /api/patients/register`):**  
+```json
+{
+  "id": "string", // Identificador único de Eleonor
+  "email": "string", // Correo del paciente
+  "name": "string",
+  "lastName": "string",
+  "birthDate": "yyyy-MM-dd",
+  "gender": "string",
+  "medicalHistory": {
+    "allergies": ["string"],
+    "previousConditions": ["string"]
+  }
+}
+```
+
+
+**Respuesta exitosa**
+```json
+{
+  "status": "success",
+  "message": "Patient registered successfully.",
+  "patientId": "string" // Identificador único en MiDocOnline
+}
+```
+
+### **2. Diagnósticos Sugeridos:**
+
+**Respuesta (GET /api/patients/{id}/diagnosis):**
+```json
+{
+  "diagnoses": [
+    {
+      "code": "string", // Código estándar (ICD-10)
+      "description": "string",
+      "confidence": "float" // Nivel de confianza del modelo de IA
+    }
+  ],
+  "medications": [
+    {
+      "name": "string",
+      "dosage": "string",
+      "frequency": "string"
+    }
+  ]
+}
+```
+
+### **3. Retroalimentación del Médico**
+**Solicitud (POST /api/doctors/{id}/feedback):**
+
+```json
+{
+  "patientId": "string", // Identificador en MiDocOnline
+  "selectedDiagnoses": [
+    {
+      "code": "string",
+      "confirmed": true // Confirmado por el médico
+    }
+  ],
+  "selectedMedications": [
+    {
+      "name": "string",
+      "approved": true // Aprobado por el médico
+    }
+  ]
+}
+```
+
+## Mapeo de Identificadores
+Es importante garantizar que las dos plataformas gestionen correctamente los identificadores clave:
+| **Elemento**           | **Eleonor**         | **MiDocOnline**          |
+|-------------------------|---------------------|--------------------------|
+| Paciente               | `id` (UUID único)  | `email`                 |
+| Diagnóstico            | `code` (Texto)     | `code` (Texto)          |
+| Medicamento            | `name` (Texto)     | `name` (Texto)          |
+
+### Notas sobre el Mapeo
+Paciente: Eleonor utiliza un UUID como identificador único del paciente, mientras que MiDocOnline emplea el correo electrónico como clave principal.
+Diagnósticos y Medicamentos: Los códigos y nombres deben respetar un formato estándar para evitar inconsistencias entre las plataformas.
