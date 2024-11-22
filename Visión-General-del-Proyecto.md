@@ -1,4 +1,3 @@
-# Visión General del Proyecto  
 
 La integración entre **Eleonor** y **MiDocOnline** tiene como propósito principal optimizar la atención médica mediante el uso de tecnologías avanzadas, combinando el flujo estructurado de Eleonor con las capacidades de inteligencia artificial del **Humanoide** de MiDocOnline.  
 
