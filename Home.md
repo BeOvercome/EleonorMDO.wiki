@@ -19,7 +19,7 @@ El sistema opera en dos flujos principales:
 ### 1. [Visión General del Proyecto](./Visión-General-del-Proyecto)  
 Breve descripción de las fases del proyecto y su impacto esperado.  
 
-### 2. [Estructura Técnica](#)  
+### 2. [Estructura Técnica](./Estructura-Técnica)  
 - Especificaciones de comunicación REST.  
 - Detalles de los JSON para el intercambio de datos.  
 - Mapeo de identificadores entre Eleonor y MiDocOnline.  
