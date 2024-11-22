@@ -16,7 +16,7 @@ El sistema opera en dos flujos principales:
 ---
 
 ## **Contenido del Wiki**  
-### 1. [Visión General del Proyecto](#)  
+### 1. [Visión General del Proyecto](./Visión-General-del-Proyecto)  
 Breve descripción de las fases del proyecto y su impacto esperado.  
 
 ### 2. [Estructura Técnica](#)  
