@@ -38,9 +38,9 @@ A continuación se presentan los formatos de JSON utilizados en los endpoints pr
 
 **Solicitud (`POST /api/patients/register`):**  
 
-***Emite: Eleonor***
+***Responsable del servicio: MiDocOnline***
 
-***Recibe: MiDocOnline***
+***Invocado por: Eleonor***
 
 ```json
 {
@@ -80,11 +80,11 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 
 ### **2. Diagnósticos Sugeridos:**
 
-**Respuesta (GET /api/patients/{id}/diagnosis):**
+**Solicitud (GET /api/patients/{id}/diagnosis):**
 
-***Emite: MiDocOnline***
+***Responsable del servicio: MiDocOnline***
 
-***Recibe: Eleonor***
+***Invocado por: Eleonor***
 
 ```json
 {
@@ -108,9 +108,9 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 ### **3. Retroalimentación del Médico**
 **Solicitud (POST /api/doctors/{id}/feedback):**
 
-***Emite: Eleonor***
+***Responsable del servicio: MiDocOnline***
 
-***Recibe: MiDocOnline***
+***Invocado por: Eleonor***
 
 ```json
 {
