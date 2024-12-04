@@ -62,6 +62,15 @@ A continuación se presentan los formatos de JSON utilizados en los endpoints pr
 }
 ```
 
+### **Presentación del Humanoide**  
+
+Para facilitar el acceso al Humanoide de MiDocOnline, se acordó que este se configurará para desplegarse utilizando los siguientes datos del paciente:  
+- Nombre completo (nombre y apellidos).  
+- Sexo.  
+
+Una vez que el registro del paciente se haya completado exitosamente en MiDocOnline, se podrá acceder al Humanoide asociado al paciente a través de una URL generada con su identificador único de MiDocOnline (`patientId`). Esta URL permitirá que Eleonor redirija al paciente al Humanoide de manera transparente, optimizando el flujo de trabajo.  
+
+
 ### **2. Diagnósticos Sugeridos:**
 
 **Respuesta (GET /api/patients/{id}/diagnosis):**
