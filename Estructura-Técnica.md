@@ -47,8 +47,8 @@ A continuación se presentan los formatos de JSON utilizados en los endpoints pr
   "id": "string", // Identificador único de Eleonor
   "email": "string", // Correo del paciente
   "name": "string",
-  "lastName": "string",
-  "lastName": "string",
+  "paternalSurname": "string",
+  "maternalSurname": "string",
   "birthDate": "yyyy-MM-dd",
   "gender": "string", //MALE, FEMALE, INTERSEX
   "medicalHistory": {  //Opcional
