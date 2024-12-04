@@ -37,15 +37,21 @@ A continuación se presentan los formatos de JSON utilizados en los endpoints pr
 ### **1. Registro de Paciente**  
 
 **Solicitud (`POST /api/patients/register`):**  
+
+***Emite: Eleonor***
+
+***Recibe: MiDocOnline***
+
 ```json
 {
   "id": "string", // Identificador único de Eleonor
   "email": "string", // Correo del paciente
   "name": "string",
   "lastName": "string",
+  "lastName": "string",
   "birthDate": "yyyy-MM-dd",
-  "gender": "string",
-  "medicalHistory": {
+  "gender": "string", //MALE, FEMALE, INTERSEX
+  "medicalHistory": {  //Opcional
     "allergies": ["string"],
     "previousConditions": ["string"]
   }
@@ -59,6 +65,7 @@ A continuación se presentan los formatos de JSON utilizados en los endpoints pr
   "status": "success",
   "message": "Patient registered successfully.",
   "patientId": "string" // Identificador único en MiDocOnline
+  "url":"string" // URL de acceso al Humanoide para éste paciente 
 }
 ```
 
@@ -74,6 +81,11 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 ### **2. Diagnósticos Sugeridos:**
 
 **Respuesta (GET /api/patients/{id}/diagnosis):**
+
+***Emite: MiDocOnline***
+
+***Recibe: Eleonor***
+
 ```json
 {
   "diagnoses": [
@@ -95,6 +107,10 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 
 ### **3. Retroalimentación del Médico**
 **Solicitud (POST /api/doctors/{id}/feedback):**
+
+***Emite: Eleonor***
+
+***Recibe: MiDocOnline***
 
 ```json
 {
