@@ -80,7 +80,7 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 
 ### **2. Diagnósticos Sugeridos:**
 
-**Solicitud (GET /api/patients/{id}/diagnosis):**
+**Solicitud (GET /api/patients/diagnosis?mail=email@eleonor.mx):**
 
 ***Responsable del servicio: MiDocOnline***
 
@@ -106,7 +106,7 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 ```
 
 ### **3. Retroalimentación del Médico**
-**Solicitud (POST /api/doctors/{id}/feedback):**
+**Solicitud (POST /api/doctors/feedback?mail=email@eleonor.mx):**
 
 ***Responsable del servicio: MiDocOnline***
 
