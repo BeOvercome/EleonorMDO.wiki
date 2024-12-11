@@ -10,9 +10,9 @@ La comunicación entre Eleonor y MiDocOnline se realiza mediante servicios REST,
 
 | **Entidad**           | **Método** | **URL**                              | **Descripción**                                                                                  | **Autenticación**   |
 |------------------------|------------|--------------------------------------|--------------------------------------------------------------------------------------------------|---------------------|
-| Paciente - Registro    | `POST`     | `/api/patients/register`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Token JWT           |
-| Paciente - Diagnóstico | `GET`      | `/api/patients/{id}/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Token JWT           |
-| Médico - Retroalimentación | `POST`  | `/api/doctors/{id}/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Token JWT           |
+| Paciente - Registro    | `POST`     | `/api/patients/register`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Bearer           |
+| Paciente - Diagnóstico | `GET`      | `/api/patients/{id}/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Bearer           |
+| Médico - Retroalimentación | `POST`  | `/api/doctors/{id}/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Bearer           |
 
 ### **Cabeceras Comunes**  
 
