@@ -141,3 +141,7 @@ Es importante garantizar que las dos plataformas gestionen correctamente los ide
 ### Notas sobre el Mapeo
 Paciente: Eleonor utiliza un UUID como identificador único del paciente, mientras que MiDocOnline emplea el correo electrónico como clave principal.
 Diagnósticos y Medicamentos: Los códigos y nombres deben respetar un formato estándar para evitar inconsistencias entre las plataformas.
+
+## Documentación del Humanoide 
+*MiDocOnline* provee la documentación del
+[Humanoide](https://docs.google.com/document/d/1dHvHD2zqcffoW7XJqh1NLqHoTx87gXO0/edit?usp=sharing&ouid=106079024078193049262&rtpof=true&sd=true) para incorporar en una prueba de Eleonor
