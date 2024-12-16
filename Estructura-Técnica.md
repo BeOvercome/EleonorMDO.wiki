@@ -10,7 +10,7 @@ La comunicación entre Eleonor y MiDocOnline se realiza mediante servicios REST,
 
 | **Entidad**           | **Método** | **URL**                              | **Descripción**                                                                                  | **Autenticación**   |
 |------------------------|------------|--------------------------------------|--------------------------------------------------------------------------------------------------|---------------------|
-| Paciente - Registro    | `POST`     | `[https://devapihealth.midoconline.com/api/humanoid/auth](https://devapihealth.midoconline.com/api/humanoid/auth)`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Bearer           |
+| Paciente - Registro    | `POST`     | `https://devapihealth.midoconline.com/api/humanoid/auth`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Bearer           |
 | Paciente - Diagnóstico | `GET`      | `https://devapihealth.midoconline.com/api/humanoid/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Bearer           |
 | Médico - Retroalimentación | `POST`  | `https://devapihealth.midoconline.com/api/humanoid/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Bearer           |
 
