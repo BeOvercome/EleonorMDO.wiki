@@ -10,9 +10,9 @@ La comunicación entre Eleonor y MiDocOnline se realiza mediante servicios REST,
 
 | **Entidad**           | **Método** | **URL**                              | **Descripción**                                                                                  | **Autenticación**   |
 |------------------------|------------|--------------------------------------|--------------------------------------------------------------------------------------------------|---------------------|
-| Paciente - Registro    | `POST`     | `/api/patients/register`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Bearer           |
-| Paciente - Diagnóstico | `GET`      | `/api/patients/{id}/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Bearer           |
-| Médico - Retroalimentación | `POST`  | `/api/doctors/{id}/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Bearer           |
+| Paciente - Registro    | `POST`     | `[https://devapihealth.midoconline.com/api/humanoid/auth](https://devapihealth.midoconline.com/api/humanoid/auth)`             | Registra un paciente en MiDocOnline desde Eleonor.                                               | Bearer           |
+| Paciente - Diagnóstico | `GET`      | `https://devapihealth.midoconline.com/api/humanoid/diagnosis`       | Obtiene diagnósticos sugeridos por el Humanoide de MiDocOnline para un paciente específico.       | Bearer           |
+| Médico - Retroalimentación | `POST`  | `https://devapihealth.midoconline.com/api/humanoid/feedback`         | Envía retroalimentación de diagnósticos y medicamentos seleccionados por el médico en Eleonor.   | Bearer           |
 
 ### **Cabeceras Comunes**  
 
@@ -30,13 +30,17 @@ La comunicación entre Eleonor y MiDocOnline se realiza mediante servicios REST,
 
 ---
 
+## **Seguridad de las solicitudes**
+
+Para el servicio de login/registro e empleará la cabecera "" con una API Key para autenticar la comunicación entre los servidores para el servicio entre plataformas. El servicio devolverá un *token* de autenticación que se podrá emplear para las llamadas subsecuentes a los demás servicios de MiDocOnline por parte del paciente.
+
 ## **Detalles de los JSON para el Intercambio de Datos**  
 
 A continuación se presentan los formatos de JSON utilizados en los endpoints principales:  
 
 ### **1. Registro de Paciente**  
 
-**Solicitud (`POST /api/patients/register`):**  
+**Solicitud (`POST https://devapihealth.midoconline.com/api/humanoid/auth`):**  
 
 ***Responsable del servicio: MiDocOnline***
 
@@ -80,7 +84,7 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 
 ### **2. Diagnósticos Sugeridos:**
 
-**Solicitud (GET /api/patients/diagnosis?mail=email@eleonor.mx):**
+**Solicitud (GET https://devapihealth.midoconline.com/api/humanoid/diagnosis?mail=email@eleonor.mx):**
 
 ***Responsable del servicio: MiDocOnline***
 
@@ -106,7 +110,7 @@ Una vez que el registro del paciente se haya completado exitosamente en MiDocOnl
 ```
 
 ### **3. Retroalimentación del Médico**
-**Solicitud (POST /api/doctors/feedback?mail=email@eleonor.mx):**
+**Solicitud (POST https://devapihealth.midoconline.com/api/humanoid/feedback?mail=email@eleonor.mx):**
 
 ***Responsable del servicio: MiDocOnline***
 
