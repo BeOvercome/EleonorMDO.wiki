@@ -150,4 +150,4 @@ Diagnósticos y Medicamentos: Los códigos y nombres deben respetar un formato e
 
 ## Documentación del Humanoide 
 *MiDocOnline* provee la documentación del
-[Humanoide](https://docs.google.com/document/d/1dHvHD2zqcffoW7XJqh1NLqHoTx87gXO0/edit?usp=sharing&ouid=106079024078193049262&rtpof=true&sd=true) para incorporar en una prueba de Eleonor
+[Humanoide](https://docs.google.com/document/d/1GwqP-o5q1ZlNQcXGJ-Zn1svgI1rlTm1R/edit?usp=sharing&ouid=106079024078193049262&rtpof=true&sd=true) para incorporar en una prueba de Eleonor
